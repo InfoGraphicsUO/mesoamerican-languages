@@ -13,7 +13,7 @@ import { initMapClick } from './map-click.js';
 // coordinates js files on site load
 // three steps down the left: (1) search for a place or a language, typing suggests some to jump straight to,
 // (2) pick a place then a language, or a language,
-// (3) find an interpreter
+// (3) finding interpretation services
 // or, (1) view interpreter coverage, (2) every interpreter, w/ no search in between
 // clicking the map asks whether to list the spot's languages, yes starts a location search at step 2 w/ that spot
 
