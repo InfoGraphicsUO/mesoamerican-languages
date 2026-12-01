@@ -15,8 +15,8 @@ const GLOW_FADE = 80; // fade in on every selection, in ms
 
 // screen reader message when the list changes
 const listStatus = (count, label) => localized(
-    `${count} ${count === 1 ? 'interpreter' : 'interpreters'} for ${textFor(label, 'en')}`,
-    `${count} ${count === 1 ? 'intérprete' : 'intérpretes'} para ${textFor(label, 'es')}`
+    `${count} interpretation ${count === 1 ? 'service' : 'services'} for ${textFor(label, 'en')}`,
+    `${count} ${count === 1 ? 'servicio' : 'servicios'} de interpretación para ${textFor(label, 'es')}`
 );
 
 // the interpreter's own site, their request page when they have one, otherwise their main page
