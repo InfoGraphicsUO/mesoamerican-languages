@@ -40,7 +40,7 @@
    it never changes size, so the panels still dont jump once step 2 shows
    coverage's interpreter list matches it, the place and language steps keep the full width for step 2's two columns */
 .steps {
-    --choice-width: 7.5rem; /* wide enough for view interpreter coverage on two lines */
+    --choice-width: 8.5rem; /* wide enough for view interpretation services on two lines */
     --choice-size: 6rem; /* a choice's height, css/search.css */
     --choice-collapsed: 2rem; /* its height once one is picked */
     --choice-gap: 0.4rem;
