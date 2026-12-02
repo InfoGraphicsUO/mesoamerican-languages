@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="css/interpreters-panel.css">
     <link rel="stylesheet" href="css/search.css">
     <link rel="stylesheet" href="css/steps.css">
+    <link rel="stylesheet" href="css/legend.css">
 
     <script type="module" src="js/main.js"></script>
 </head>
@@ -143,6 +144,18 @@
                 <span class="language-option language-option-en" lang="en">English</span>
                 <span class="language-option language-option-es" lang="es">Español</span>
             </button>
+            <!-- show/hide legend for the map's marker colors, js/legend.js fills it in -->
+            <div class="map-legend" slot="bottom-right">
+                <section class="legend-panel" id="legend-panel" aria-labelledby="legend-heading" hidden>
+                    <h2 class="legend-heading" id="legend-heading"><span class="en" lang="en">Language families</span><span class="es" lang="es">Familias lingüísticas</span></h2>
+                    <ul class="legend-list" id="legend-list"></ul>
+                </section>
+                <button class="legend-toggle" id="legend-toggle" type="button" aria-expanded="false" aria-controls="legend-panel">
+                    <i class="legend-toggle-icon fa-solid fa-list" aria-hidden="true"></i>
+                    <span class="legend-toggle-label legend-label-show"><span class="en" lang="en">Show legend</span><span class="es" lang="es">Mostrar leyenda</span></span>
+                    <span class="legend-toggle-label legend-label-hide"><span class="en" lang="en">Hide legend</span><span class="es" lang="es">Ocultar leyenda</span></span>
+                </button>
+            </div>
         </arcgis-map>
         <!-- suggestions while typing in step 1's search, js/search.js fills them in and lines them up under the bar
              out here so the steps' scrolling and blur dont clip them, picking one skips straight to it in step 2 -->
