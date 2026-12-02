@@ -9,6 +9,7 @@ import { initLanguageEstimate } from './language-estimate.js';
 import { initRasterOverlay } from './raster-overlay.js';
 import { initMatchesPanel } from './matches-panel.js';
 import { initMapClick } from './map-click.js';
+import { initLegend } from './legend.js';
 
 // coordinates js files on site load
 // three steps down the left: (1) search for a place or a language, typing suggests some to jump straight to,
@@ -22,6 +23,7 @@ import { initMapClick } from './map-click.js';
 setLanguage('en');
 initLanguageSwitch(document.getElementById('language-switch'));
 initSiteLanguage();
+initLegend();
 
 let view = null;
 
