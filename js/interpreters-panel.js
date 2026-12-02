@@ -7,6 +7,8 @@ import { html, languageText } from './ui.js';
 // clicking it again, the clear button, or escape inside the panel clears it
 // step 3, a language or place picked in step 2 filters the list down to the interpreters who cover it
 // step 2 when interpreter coverage is picked in step 1, the full list w/ no filter
+// some interpreters only said they cover a group as a whole (data's groupProviders), not which of its languages,
+// so they show for a group or family pick that holds it but not for any one of its languages
 
 // sql text value, quotes in names like K'iche' have to be doubled
 const sqlText = (value) => `'${value.replaceAll("'", "''")}'`;
@@ -42,12 +44,15 @@ const EXTERNAL_ICON = html`<svg viewBox="0 0 16 16" width="16" height="16" aria-
 // "3 of 14", how many of a filtered family, group, or place's languages an interpreter covers
 const coverageCount = (count, total) => localized(`${count} of ${total}`, `${count} de ${total}`);
 
+// for an interpreter who only matches through a group they cover as a whole
+const GROUP_LEVEL = localized('Group level', 'A nivel de grupo');
+
 // onSelect(id): runs when an interpreter gets picked, so other highlights can make way for it
 // returns { clear, filter } for step 2 picks to drop the highlight and narrow the list
 export async function initInterpretersPanel(view, siteGlow, { onSelect = () => {} } = {}) {
     const response = await fetch('data/interpreters.json');
     if (!response.ok) throw new Error(`Interpreter data returned ${response.status}`);
-    const { providers, languageProviders } = await response.json();
+    const { providers, languageProviders, groupProviders = [] } = await response.json();
 
     const panel = document.getElementById('step-interpreters');
     const list = document.getElementById('interpreters-list');
@@ -57,9 +62,11 @@ export async function initInterpretersPanel(view, siteGlow, { onSelect = () => {
     const empty = document.getElementById('interpreters-empty');
     const status = document.getElementById('interpreters-status');
 
-    // languages each interpreter covers, by provider id
+    // languages each interpreter covers, and groups they cover as a whole, by provider id
     const coverage = new Map(providers.map((provider) => [provider.id, new Set()]));
     for (const { providerId, language } of languageProviders) coverage.get(providerId)?.add(language);
+    const groupCoverage = new Map(providers.map((provider) => [provider.id, new Set()]));
+    for (const { providerId, group } of groupProviders) groupCoverage.get(providerId)?.add(group);
 
     const [glowView, reactiveUtils] = await Promise.all([
         view.whenLayerView(siteGlow),
@@ -68,19 +75,23 @@ export async function initInterpretersPanel(view, siteGlow, { onSelect = () => {
     let glowRequest = 0; // newest glow, so a slow filter cant fade in after a later pick
     let selectedId = null;
     let fadeFrame = null;
-    let current = null; // active filter, { label, languages: Set } or null for the full list
+    let current = null; // active filter, { label, languages: Set, groups: Set } or null for the full list
 
     // how many of the filter's languages an interpreter covers
     const matches = (id) => [...current.languages].filter((language) => coverage.get(id)?.has(language)).length;
+    // the filter's groups an interpreter covers as a whole
+    const groupMatches = (id) => [...current.groups].filter((group) => groupCoverage.get(id)?.has(group));
+    const covers = (id) => matches(id) > 0 || groupMatches(id).length > 0;
 
     // announce: tell screen readers how many are left, only for filter changes and not every redraw
     // full list in data order, or only the matching interpreters, the ones covering the most languages first
+    // and the ones who only cover a group as a whole after them
     function render({ announce = false } = {}) {
         let shown = providers.map((provider) => ({ provider, count: 0 }));
         if (current) {
             shown = shown
+                .filter(({ provider }) => covers(provider.id))
                 .map(({ provider }) => ({ provider, count: matches(provider.id) }))
-                .filter(({ count }) => count)
                 .sort((a, b) => b.count - a.count); // sort is stable, so ties stay alphabetical
         }
         const total = current?.languages.size || 0;
@@ -93,7 +104,7 @@ export async function initInterpretersPanel(view, siteGlow, { onSelect = () => {
             <li class="interpreter">
                 <button type="button" data-id="${provider.id}" aria-pressed="${String(provider.id === selectedId)}">
                     <span class="interpreter-name">${provider.name}</span>
-                    ${total > 1 ? html`<span class="interpreter-count">${languageText(coverageCount(count, total))}</span>` : ''}
+                    ${current && (total > 1 || !count) ? html`<span class="interpreter-count">${languageText(count ? coverageCount(count, total) : GROUP_LEVEL)}</span>` : ''}
                 </button>
                 ${url ? html`<a class="interpreter-site" href="${url}" target="_blank" rel="noopener noreferrer"
                     data-en-title="Visit website" data-es-title="Visitar sitio web">
@@ -139,10 +150,14 @@ export async function initInterpretersPanel(view, siteGlow, { onSelect = () => {
         if (!selectedId) return;
 
         // while filtered, only the searched languages glow, so the map shows where they can help w/ what was searched
-        const languages = [...coverage.get(id)]
-            .filter((language) => !current || current.languages.has(language))
-            .map(sqlText);
-        glowView.filter = { where: `${FIELDS.language} IN (${languages.join(', ')})` };
+        // a group they cover as a whole glows all of its sites
+        const languages = [...coverage.get(id)].filter((language) => !current || current.languages.has(language));
+        const groups = current ? groupMatches(id) : [...groupCoverage.get(id)];
+        const clauses = [
+            languages.length && `${FIELDS.language} IN (${languages.map(sqlText).join(', ')})`,
+            groups.length && `${FIELDS.group} IN (${groups.map(sqlText).join(', ')})`
+        ].filter(Boolean);
+        glowView.filter = { where: clauses.join(' OR ') || '1 = 0' };
         showGlowWhenFiltered(glowRequest);
     }
 
@@ -177,15 +192,20 @@ export async function initInterpretersPanel(view, siteGlow, { onSelect = () => {
 
     // label: what was picked, plain text or a localized() pair
     // languages: language names for the pick, none means no interpreters match and the empty message shows
+    // groups: the groups a group or family pick holds, left out for a language or place
     // null goes back to the full list, for interpreter coverage
     function filter(pick) {
-        current = pick && { label: pick.label, languages: new Set([...pick.languages].filter(Boolean)) };
+        current = pick && {
+            label: pick.label,
+            languages: new Set([...pick.languages].filter(Boolean)),
+            groups: new Set([...(pick.groups || [])].filter(Boolean))
+        };
         refresh();
     }
 
     // redraw the list and keep the selected interpreter's glow scoped to the new filter
     function refresh() {
-        if (selectedId && current && !matches(selectedId)) selectedId = null;
+        if (selectedId && current && !covers(selectedId)) selectedId = null;
         render({ announce: true });
         select(selectedId);
     }

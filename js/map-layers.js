@@ -171,7 +171,7 @@ export async function addMapLayers(view) {
         url: SITES_URL,
         definitionExpression: ORIGIN_ONLY,
         renderer: glowRenderer(),
-        outFields: [FIELDS.language], // the filter in js/interpreters-panel.js reads this
+        outFields: [FIELDS.language, FIELDS.group], // the filter in js/interpreters-panel.js reads this
         popupEnabled: false,
         opacity: 0
     });

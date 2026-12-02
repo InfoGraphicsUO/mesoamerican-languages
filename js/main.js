@@ -52,10 +52,10 @@ const matches = initMatchesPanel({
     estimate: languageEstimate,
     focus: searchFocus,
     center: () => view && [view.center.longitude, view.center.latitude],
-    onPick: ({ label, languages }) => {
+    onPick: (pick) => {
         interpretersPanel.then((panel) => {
             panel.clear();
-            panel.filter({ label, languages });
+            panel.filter(pick);
             interpretersStep.hidden = false;
             interpretersStep.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         }, () => {});

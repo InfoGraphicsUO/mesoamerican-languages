@@ -62,8 +62,9 @@ const countText = (count, [enOne, enMany], [esOne, esMany], [enRest, esRest] = [
     `${count} ${count === 1 ? esOne : esMany} ${esRest}`.trim()
 );
 
-// language names on a set of sites, each once, in data order
-const languageNames = (sites) => [...new Set(sites.map((site) => String(site.attributes[FIELDS.language] ?? '').trim()).filter(Boolean))];
+// values of one field on a set of sites, like their language or group names, each once, in data order
+const fieldValues = (sites, field) => [...new Set(sites.map((site) => String(site.attributes[field] ?? '').trim()).filter(Boolean))];
+const languageNames = (sites) => fieldValues(sites, FIELDS.language);
 
 export const documentedResult = (item) => ({
     source: 'data',
@@ -214,7 +215,7 @@ const note = (text, className = '') => html`<li class="search-note ${className}"
 
 // index, estimate, focus: promises from js/main.js
 // center(): map center as [longitude, latitude], nearer geocoder places rank higher
-// onPick({ label, languages }): a language was picked, step 3 lists its interpreters
+// onPick({ label, languages, groups }): a language, group, or family was picked, step 3 lists its interpreters
 // onReset(): a new search started, step 3 hides until something is picked again
 export function initMatchesPanel({ index, estimate, focus, center, onPick = () => {}, onReset = () => {} }) {
     const step = document.getElementById('step-matches');
@@ -476,7 +477,9 @@ export function initMatchesPanel({ index, estimate, focus, center, onPick = () =
     async function pickLanguage(result) {
         const current = ++run;
         const { item } = result;
-        onPick({ label: result.label, languages: languageNames(item.sites) });
+        // a group or family also brings its groups, for interpreters who only said they cover a group as a whole
+        const groups = item.kind === 'language' ? [] : fieldValues(item.sites, FIELDS.group);
+        onPick({ label: result.label, languages: languageNames(item.sites), groups });
 
         const ids = new Set(item.sites.map((site) => site.objectId));
         const data = await dataIndex();
