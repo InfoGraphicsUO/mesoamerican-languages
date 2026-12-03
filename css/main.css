@@ -98,11 +98,29 @@ html.lang-es .en {
     }
 }
 
-/* phones have the steps below, so there's room for it beside the switch again */
-@media (max-width: 600px) {
-    .dev-notice {
-        max-width: none;
-    }
+/* phones move the notice, then zoom and home, then the switch into a column in the bottom left, js/phone-layout.js
+   the legend's button sits across from them in the bottom right */
+.phone-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+}
+
+.phone-controls:empty {
+    display: none;
+}
+
+/* the notice and switch join the column on their own, so the notice can go up top over zoom and home */
+.phone-controls .top-bar {
+    display: contents;
+}
+
+.phone-controls .dev-notice {
+    order: -1;
+    max-width: 10rem;
+    font-size: var(--text-xs);
+    text-align: left;
 }
 
 /* english/spanish switch, one button w/ both choices always showing and the current one filled in */
@@ -150,7 +168,6 @@ html.lang-es .language-option-es {
     }
 }
 
-/* on phones the switch sits above the steps, css/steps.css leaves room for it */
 @media (max-width: 600px) {
     .language-switch {
         height: 2rem;

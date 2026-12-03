@@ -221,8 +221,7 @@
 /* on phones the language switch sits above the steps on the right */
 @media (max-width: 600px) {
     .steps {
-        max-height: calc(100vh - 6rem);
-        margin-top: 2.75rem;
+        max-height: calc(100vh - 12rem); /* leaves the bottom left free for zoom, home, and the switch, css/main.css */
     }
 
     .steps .step-heading {
