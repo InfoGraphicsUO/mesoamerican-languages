@@ -140,12 +140,8 @@
             </div>
             <!-- top right, the in development notice w/ the english/spanish switch on its right -->
             <div class="top-bar" slot="top-right">
-                <!-- tells people the map and data arent final yet, phones get the short version -->
-                <p class="dev-notice">
-                    <i class="dev-notice-icon fa-solid fa-person-digging" aria-hidden="true"></i>
-                    <span class="dev-notice-label dev-notice-long"><span class="en" lang="en">This map interface and data are in development</span><span class="es" lang="es">Esta interfaz del mapa y sus datos están en desarrollo</span></span>
-                    <span class="dev-notice-label dev-notice-short"><span class="en" lang="en">In development</span><span class="es" lang="es">En desarrollo</span></span>
-                </p>
+                <!-- tells people the map and data arent final yet -->
+                <p class="dev-notice"><span class="en" lang="en">This map and its data are still in development!</span><span class="es" lang="es">¡Este mapa y sus datos todavía están en desarrollo!</span></p>
                 <!-- english/spanish switch, both always showing w/ the current one filled in, js/language.js runs it -->
                 <button class="language-switch" id="language-switch" type="button" role="switch" aria-checked="false"
                     aria-label="Spanish" data-en-aria-label="Spanish" data-es-aria-label="Español">
