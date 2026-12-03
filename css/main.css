@@ -57,6 +57,57 @@ html.lang-es .en {
     display: none !important;
 }
 
+/* top right row, the in development notice then the english/spanish switch */
+.top-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* quiet notice that the map and data arent final, not clickable so it stays see-through and muted */
+.dev-notice {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: var(--bar-height);
+    margin: 0;
+    padding: 0 0.75rem;
+    border: 1px dashed color-mix(in srgb, var(--accent-bright) 45%, transparent);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--accent-bright) 6%, var(--surface));
+    backdrop-filter: var(--blur);
+    color: var(--text-muted);
+    font: italic 600 var(--text-sm)/1 var(--font);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+}
+
+.dev-notice-icon {
+    color: var(--accent-bright);
+    font-size: 0.875rem;
+    font-style: normal;
+}
+
+.dev-notice-label {
+    padding-top: 0.15rem; /* josefin sans sits high, nudge the text down so it looks centered */
+}
+
+.dev-notice-short {
+    display: none;
+}
+
+/* below this the full sentence runs into step 1, so it drops to the short version */
+@media (max-width: 1200px) {
+    .dev-notice-long {
+        display: none;
+    }
+
+    .dev-notice-short {
+        display: inline;
+    }
+}
+
 /* english/spanish switch, one button w/ both choices always showing and the current one filled in */
 .language-switch {
     display: grid;
@@ -104,7 +155,13 @@ html.lang-es .language-option-es {
 
 /* on phones the switch sits above the steps, css/steps.css leaves room for it */
 @media (max-width: 600px) {
-    .language-switch {
+    .language-switch,
+    .dev-notice {
         height: 2rem;
     }
+
+    .dev-notice {
+        padding: 0 0.6rem;
+    }
+
 }
