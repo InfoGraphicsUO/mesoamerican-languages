@@ -10,6 +10,7 @@ import { initRasterOverlay } from './raster-overlay.js';
 import { initMatchesPanel } from './matches-panel.js';
 import { initMapClick } from './map-click.js';
 import { initLegend } from './legend.js';
+import { initPhoneLayout } from './phone-layout.js';
 
 // coordinates js files on site load
 // three steps down the left: (1) search for a place or a language, typing suggests some to jump straight to,
@@ -18,12 +19,13 @@ import { initLegend } from './legend.js';
 // or, (1) view interpreter coverage, (2) every interpreter, w/ no search in between
 // clicking the map asks whether to list the spot's languages, yes starts a location search at step 2 w/ that spot
 
-// the site opens in english, the switch in the top right flips everything to spanish and back
+// the site opens in english, the switch in the top right (bottom left on phones) flips everything to spanish and back
 // embedded on invisiblenomore.uoregon.edu, the site's own english/español buttons switch it too
 setLanguage('en');
 initLanguageSwitch(document.getElementById('language-switch'));
 initSiteLanguage();
 initLegend();
+initPhoneLayout();
 
 let view = null;
 

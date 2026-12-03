@@ -91,8 +91,9 @@
                     </section>
                     <!-- zoom and home sit beside the search like before -->
                     <div class="map-controls">
-                        <arcgis-zoom layout="horizontal"></arcgis-zoom>
-                        <arcgis-home></arcgis-home>
+                        <!-- auto-destroy-disabled keeps them working when js/phone-layout.js moves them to the bottom left -->
+                        <arcgis-zoom layout="horizontal" auto-destroy-disabled></arcgis-zoom>
+                        <arcgis-home auto-destroy-disabled></arcgis-home>
                     </div>
                 </div>
 
@@ -149,6 +150,8 @@
                     <span class="language-option language-option-es" lang="es">Español</span>
                 </button>
             </div>
+            <!-- on phones js/phone-layout.js moves zoom, home, the notice, and the switch down here, out of the steps' way -->
+            <div class="phone-controls" id="phone-controls" slot="bottom-left"></div>
             <!-- show/hide legend for the map's marker colors, js/legend.js fills it in -->
             <div class="map-legend" slot="bottom-right">
                 <section class="legend-panel" id="legend-panel" aria-labelledby="legend-heading" hidden>
