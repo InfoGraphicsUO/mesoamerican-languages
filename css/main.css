@@ -57,6 +57,54 @@ html.lang-es .en {
     display: none !important;
 }
 
+/* top right row, the in development notice then the english/spanish switch */
+.top-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.top-bar .language-switch {
+    flex: none;
+}
+
+/* plain purple note that the map and data arent final, wraps onto a second line when space is short */
+.dev-notice {
+    max-width: 20rem;
+    margin: 0;
+    padding-top: 0.15rem; /* josefin sans sits high, nudge the text down so it lines up w/ the switch */
+    color: var(--accent-bright);
+    font: 600 var(--text-sm)/1.25 var(--font);
+    text-align: right;
+    text-shadow: 0 0 0.2rem white, 0 0 0.2rem white; /* white halo like the map labels so it reads over the basemap */
+}
+
+/* in between phone and desktop step 1 and the map buttons take most of the top, so it wraps narrower */
+@media (max-width: 1200px) {
+    .dev-notice {
+        max-width: 11rem;
+    }
+}
+
+/* any narrower than this and it hits the map buttons even wrapped, so it drops under the switch */
+@media (min-width: 601px) and (max-width: 900px) {
+    .top-bar {
+        flex-direction: column-reverse;
+        align-items: flex-end;
+    }
+
+    .dev-notice {
+        max-width: 13rem;
+    }
+}
+
+/* phones have the steps below, so there's room for it beside the switch again */
+@media (max-width: 600px) {
+    .dev-notice {
+        max-width: none;
+    }
+}
+
 /* english/spanish switch, one button w/ both choices always showing and the current one filled in */
 .language-switch {
     display: grid;
@@ -107,4 +155,5 @@ html.lang-es .language-option-es {
     .language-switch {
         height: 2rem;
     }
+
 }

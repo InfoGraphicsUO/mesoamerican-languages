@@ -138,12 +138,17 @@
                     <p class="visually-hidden" id="interpreters-status" role="status" aria-live="polite"></p>
                 </section>
             </div>
-            <!-- english/spanish switch, both always showing w/ the current one filled in, js/language.js runs it -->
-            <button class="language-switch" id="language-switch" slot="top-right" type="button" role="switch" aria-checked="false"
-                aria-label="Spanish" data-en-aria-label="Spanish" data-es-aria-label="Español">
-                <span class="language-option language-option-en" lang="en">English</span>
-                <span class="language-option language-option-es" lang="es">Español</span>
-            </button>
+            <!-- top right, the in development notice w/ the english/spanish switch on its right -->
+            <div class="top-bar" slot="top-right">
+                <!-- tells people the map and data arent final yet -->
+                <p class="dev-notice"><span class="en" lang="en">This map and its data are still in development!</span><span class="es" lang="es">¡Este mapa y sus datos todavía están en desarrollo!</span></p>
+                <!-- english/spanish switch, both always showing w/ the current one filled in, js/language.js runs it -->
+                <button class="language-switch" id="language-switch" type="button" role="switch" aria-checked="false"
+                    aria-label="Spanish" data-en-aria-label="Spanish" data-es-aria-label="Español">
+                    <span class="language-option language-option-en" lang="en">English</span>
+                    <span class="language-option language-option-es" lang="es">Español</span>
+                </button>
+            </div>
             <!-- show/hide legend for the map's marker colors, js/legend.js fills it in -->
             <div class="map-legend" slot="bottom-right">
                 <section class="legend-panel" id="legend-panel" aria-labelledby="legend-heading" hidden>
