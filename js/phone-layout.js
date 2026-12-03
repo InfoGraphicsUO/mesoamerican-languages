@@ -1,4 +1,4 @@
-// on phones the steps take the whole top of the map, so zoom, home, the in development notice, and the
+// on phones the steps take the whole top of the map, so the in development notice, zoom, home, and the
 // english/spanish switch move down to the bottom left, and back again when the screen gets wider
 // css/main.css lays them out in the column there
 // exports initPhoneLayout

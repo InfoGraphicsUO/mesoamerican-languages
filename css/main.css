@@ -98,7 +98,7 @@ html.lang-es .en {
     }
 }
 
-/* phones move zoom and home, then the switch, then the notice into a column in the bottom left, js/phone-layout.js
+/* phones move the notice, then zoom and home, then the switch into a column in the bottom left, js/phone-layout.js
    the legend's button sits across from them in the bottom right */
 .phone-controls {
     display: flex;
@@ -111,12 +111,13 @@ html.lang-es .en {
     display: none;
 }
 
+/* the notice and switch join the column on their own, so the notice can go up top over zoom and home */
 .phone-controls .top-bar {
-    flex-direction: column-reverse;
-    align-items: flex-start;
+    display: contents;
 }
 
 .phone-controls .dev-notice {
+    order: -1;
     max-width: 10rem;
     font-size: var(--text-xs);
     text-align: left;
